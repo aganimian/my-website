@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-ag.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <title>PDF · Alejandro J. Ganimian</title>
+  <style>
+    body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+           background: #222; color: white; font: 14px system-ui, sans-serif; }
+    header { display: flex; gap: 1rem; align-items: center; padding: 9px 16px; }
+    span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-right: auto; }
+    a { color: inherit; white-space: nowrap; text-underline-offset: 3px; }
+    iframe { width: 100%; flex: 1; min-height: 0; border: 0; }
+  </style>
+</head>
+<body>
+  <header><span>PDF</span><a href="/">Alejandro J. Ganimian</a></header>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const file = params.get('file');
+    const es = params.get('lang') === 'es';
+    document.documentElement.lang = es ? 'es' : 'en';
+    const label = document.querySelector('span');
+    const direct = document.querySelector('a');
+    if (file && /^[^/\\\x00-\x1f]+\.pdf$/i.test(file)) {
+      const url = '/files/' + encodeURIComponent(file);
+      document.title = file + ' · Alejandro J. Ganimian';
+      label.textContent = file;
+      direct.href = url;
+      direct.textContent = es ? 'Abrir PDF original' : 'Open original PDF';
+      const download = document.createElement('a');
+      download.href = url;
+      download.download = file;
+      download.textContent = es ? 'Descargar' : 'Download';
+      direct.after(download);
+      const frame = document.createElement('iframe');
+      frame.title = file;
+      frame.src = url;
+      document.body.append(frame);
+    } else {
+      label.textContent = es ? 'Enlace no válido' : 'Invalid PDF link';
+    }
+  </script>
+</body>
+</html>
