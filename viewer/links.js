@@ -6,7 +6,7 @@
 
   for (const link of document.querySelectorAll('a[target="_blank"][href]:not([download])')) {
     const pdf = new URL(link.href, location.href);
-    if (pdf.origin !== location.origin || !/^\/files\/[^/]+\.pdf$/i.test(pdf.pathname)
+    if (pdf.origin !== location.origin || !/^\/files\/(?:instruments\/)?[^/]+\.pdf$/i.test(pdf.pathname)
         || pdf.search || pdf.hash) continue;
     const viewer = new URL('/viewer/', location.origin);
     viewer.searchParams.set('file', decodeURIComponent(pdf.pathname.slice(7)));

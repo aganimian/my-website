@@ -24,15 +24,16 @@
     document.documentElement.lang = es ? 'es' : 'en';
     const label = document.querySelector('span');
     const direct = document.querySelector('a');
-    if (file && /^[^/\\\x00-\x1f]+\.pdf$/i.test(file)) {
-      const url = '/files/' + encodeURIComponent(file);
-      document.title = file + ' · Alejandro J. Ganimian';
-      label.textContent = file;
+    if (file && /^(?:instruments\/)?[^/\\\x00-\x1f]+\.pdf$/i.test(file)) {
+      const url = '/files/' + file.split('/').map(encodeURIComponent).join('/');
+      const name = file.split('/').pop();
+      document.title = name + ' · Alejandro J. Ganimian';
+      label.textContent = name;
       direct.href = url;
       direct.textContent = es ? 'Abrir PDF original' : 'Open original PDF';
       const download = document.createElement('a');
       download.href = url;
-      download.download = file;
+      download.download = name;
       download.textContent = es ? 'Descargar' : 'Download';
       direct.after(download);
       const frame = document.createElement('iframe');
